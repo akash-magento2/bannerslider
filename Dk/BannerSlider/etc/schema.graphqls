@@ -1,0 +1,23 @@
+type Query {
+    getBanners(
+        status: Int! @doc(description: "status of banner")
+    ): BannerResponse
+        @resolver(
+            class: "Dk\\BannerSlider\\Model\\Resolver\\BannerResolver"
+        )
+        @doc(description: "This Will Return Query of the PLP Filter")
+}
+
+type BannerResponse {
+    message: String @doc(description: "Message of resposne")
+    data: [BannerCollection] @doc(description: "Output of Query")
+}
+
+type BannerCollection {
+    banner_id: Int @doc(description: "ID of Banner")
+    title: String @doc(description: "Title of Banner")
+    image_url: String @doc(description: "Image URL of Banner")
+    link: String @doc(description: "Link of Banner")
+    status: Int @doc(description: "Status of Banner")
+    sort_order: Int @doc(description: "Sort order of Banner")
+}

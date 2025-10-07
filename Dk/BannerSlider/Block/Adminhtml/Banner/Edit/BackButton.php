@@ -1,0 +1,25 @@
+<?php
+namespace Dk\BannerSlider\Block\Adminhtml\Banner\Edit;
+
+use Magento\Framework\View\Element\UiComponent\Control\ButtonProviderInterface;
+
+class BackButton implements ButtonProviderInterface
+{
+    public function getButtonData()
+    {
+        return [
+            'label' => __('Back'),
+            'on_click' => sprintf("location.href = '%s';", $this->getBackUrl()),
+            'class' => 'back',
+            'sort_order' => 10,
+        ];
+    }
+
+    private function getBackUrl()
+    {
+        return \Magento\Framework\App\ObjectManager::getInstance()
+            ->get(\Magento\Backend\Block\Widget\Context::class)
+            ->getUrlBuilder()
+            ->getUrl('*/*/');
+    }
+}

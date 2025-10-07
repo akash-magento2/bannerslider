@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="Dkinfo" translate="label" sortOrder="10">
+            <label>Dkinfo</label>
+        </tab>
+        <section id="banner_slider" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Banner Slider</label>
+            <tab>Dkinfo</tab>
+            <resource>Dk_BannerSlider::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Banner Slider</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="autoplay" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Autoplay</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="autoplay_speed" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Autoplay Speed (ms)</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Enter autoplay speed in milliseconds (e.g., 3000 for 3 seconds).</comment>
+                </field>
+                <field id="max_banners" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Maximum Banners to Display</label>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <comment>Maximum number of banners to display in the slider.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,4 @@
+curl --location 'http://emimall-commerce.local/graphql' \
+--header 'Content-Type: application/json' \
+--header 'Cookie: PHPSESSID=3a964cc66ejosps9bvophv23bo; mage-messages=%5B%7B%22type%22%3A%22error%22%2C%22text%22%3A%22Invalid%20Form%20Key.%20Please%20refresh%20the%20page.%22%7D%5D; private_content_version=130ac6f1943f5d8a5a7875aac9766479' \
+--data '{"query":"{\n    getBanners(\n        status: 1\n    ){\n        message\n        data {\n            banner_id\n            title\n            image_url\n            link\n            status\n            sort_order\n        }\n    }\n}","variables":{}}'
